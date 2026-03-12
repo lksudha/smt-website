@@ -1,41 +1,54 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# .gitignore for SMT Website (Next.js + Tailwind + Markdown CMS)
 
-# dependencies
-/node_modules
+# Dependencies
+node_modules/
 /.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
+.pnp.js
 
-# testing
-/coverage
+# Next.js Build Output
+.next/
+out/
 
-# next.js
-/.next/
-/out/
+# Production Build Artifacts
+build/
 
-# production
-/build
+# Environment Variables (CRITICAL: Do not commit these)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
 
-# misc
-.DS_Store
-*.pem
+# Vercel (Integration artifacts)
+.vercel
 
-# debug
+# Debug Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
+pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# IDE / System Files (Specific to your Mac Mini / VS Code setup)
+.DS_Store
+*.local
+.vscode/
+!.vscode/extensions.json
+.idea/
+.history/
 
-# vercel
-.vercel
+# Testing
+coverage/
+.nyc_output
 
-# typescript
+# OS Metadata
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Optional: TypeScript (if you decide to switch from JS later)
 *.tsbuildinfo
-next-env.d.ts
+
+# Project Specific
+# Ensure /content and /public are NOT ignored as they contain your CMS data
+!content/
+!public/
