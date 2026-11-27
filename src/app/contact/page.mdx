@@ -8,7 +8,10 @@ export const metadata = {
     "Sai Murugan Trust phone number",
     "temple location Kodambakkam",
     "Vedic ceremony enquiries Chennai"
-  ]
+  ],
+  alternates: {
+    canonical: "/contact",
+  },
 }
 
 <Hero
@@ -17,7 +20,7 @@ description="Sai Murugan Trust in Kodambakkam, Chennai welcomes enquiries from f
 
 primaryCta={{
   label: "Call the Trust",
-  href: "tel:+91XXXXXXXXXX"
+  href: "#contact-details"
 }}
 
 secondaryCta={{
@@ -43,7 +46,7 @@ Find Us on Maps
 
 </Section>
 
-<Section title="Contact Details">
+<Section title="Contact Details" id="contact-details">
 
 Visitors may contact the trust for enquiries regarding ceremonies, hall availability, events, or general information.
 
@@ -52,7 +55,7 @@ Visitors may contact the trust for enquiries regarding ceremonies, hall availabi
 
 For detailed enquiries, visitors are requested to contact the office during working hours.
 
-<LinkButton href="tel:+91XXXXXXXXXX">
+<LinkButton href="#contact-details">
 Call for Enquiries
 </LinkButton>
 
@@ -84,7 +87,7 @@ To ensure a smooth visit and accurate information, visitors are encouraged to fo
 - Confirm schedules before visiting  
 - Coordinate visits in advance where possible  
 
-<LinkButton href="tel:+91XXXXXXXXXX">
+<LinkButton href="#contact-details">
 Contact Sai Murugan Trust
 </LinkButton>
 

@@ -56,3 +56,8 @@ Desktop.ini
 _audit/
 20261126-sai-murugan-trust-website-technical-overview.md
 next-env.d.ts
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
