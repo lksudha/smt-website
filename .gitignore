@@ -52,3 +52,7 @@ Desktop.ini
 # Ensure /content and /public are NOT ignored as they contain your CMS data
 !content/
 !public/
+
+_audit/
+20261126-sai-murugan-trust-website-technical-overview.md
+next-env.d.ts
