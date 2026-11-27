@@ -1,12 +1,13 @@
 type SectionProps = {
+  id?: string
   title: string
   children: React.ReactNode
   light?: boolean
 }
 
-export default function Section({ title, children, light }: SectionProps) {
+export default function Section({ id, title, children, light }: SectionProps) {
   return (
-    <section className={`${light ? "bg-gray-50" : ""} py-16`}>
+    <section id={id} className={`${light ? "bg-gray-50" : ""} py-16`}>
       <div className="max-w-5xl mx-auto px-6">
 
         <h2 className="text-3xl font-semibold mb-6">

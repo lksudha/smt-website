@@ -1,6 +1,19 @@
+import type { Metadata } from "next"
 import "./globals.css"
-import Header from "@/components/Header"
-import Footer from "@/components/Footer"
+import Header from "@/components/layout/Header"
+import Footer from "@/components/layout/Footer"
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://saimurugantrust.org"),
+  title: "Sai Murugan Trust | Preserving Vedic Traditions in Chennai",
+  description:
+    "Sai Murugan Trust in Kodambakkam, Chennai preserves Vedic traditions through spiritual ceremonies, cultural programs, and community engagement since 1997.",
+  openGraph: {
+    siteName: "Sai Murugan Trust",
+    locale: "en_IN",
+    type: "website",
+  },
+}
 
 export default function RootLayout({
   children,
