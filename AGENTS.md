@@ -22,7 +22,7 @@ Run `npm run check` before saying a change is done, and report the result. GitHu
 - `src/app/<route>/page.mdx`: one file per page, holding its `metadata` and content.
 - `src/app/layout.tsx`: root metadata, header and footer.
 - `src/app/sitemap.ts`, `src/app/robots.ts`: static SEO endpoints.
-- `src/components/mdx/`: `Hero`, `Section`, `LinkButton`. Registered in `src/mdx-components.tsx`, so MDX pages use them without importing.
+- `src/components/mdx/`: `Hero`, `Section`, `LinkButton`, `Photo`. Registered in `src/mdx-components.tsx`, so MDX pages use them without importing.
 - `src/components/layout/`: `Header`, `Footer`.
 - `e2e/`: Playwright tests. `regression.spec.ts` covers routes, links and SEO; `site.spec.ts` covers metadata, the 404 page and phone layout.
 
