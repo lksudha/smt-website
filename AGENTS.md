@@ -11,7 +11,7 @@ npm run check      # lint, typecheck, build, e2e
 npm run test:live  # e2e against the live site; set BASE_URL for a preview
 ```
 
-Run `npm run check` before saying a change is done, and report the result.
+Run `npm run check` before saying a change is done, and report the result. GitHub Actions runs it on pull requests and on `main` (`.github/workflows/check.yml`).
 
 - `npm run test:e2e` serves the last build (`next start`), so build first.
 - Stop any server on port 3000 before testing. Playwright reuses it and would test stale or unrelated code.
