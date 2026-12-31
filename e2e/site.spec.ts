@@ -162,3 +162,11 @@ test("structured data names the trust, the temple and the ceremony trail", async
     ]);
   }
 });
+
+test("footer lists the landline and both mobiles", async ({ page }) => {
+  await page.goto("/");
+  const numbers = await page
+    .locator('footer a[href^="tel:"]')
+    .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  expect(numbers).toEqual(["tel:+914424840773", "tel:+919841164222", "tel:+919962456725"]);
+});
