@@ -15,7 +15,6 @@ export default function Header() {
           <NavLink href="/temple" label="Temple" />
           <NavLink href="/vedic-functions" label="Vedic Functions" />
           <NavLink href="/hall-booking" label="Hall Booking" />
-          <NavLink href="/events" label="Events" />
           <NavLink href="/donations" label="Donations" />
           <NavLink href="/contact" label="Contact" />
         </nav>

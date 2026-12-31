@@ -9,7 +9,6 @@ const ROUTES = [
   "/about",
   "/contact",
   "/donations",
-  "/events",
   "/hall-booking",
   "/temple",
   "/vedic-functions",
