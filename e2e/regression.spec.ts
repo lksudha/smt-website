@@ -5,7 +5,6 @@ const ROUTES = [
   "/about",
   "/contact",
   "/donations",
-  "/events",
   "/gallery",
   "/hall-booking",
   "/temple",
@@ -116,6 +115,16 @@ test.describe("Batch 3 Specific Change Verification", () => {
     expect(mainText).not.toContain("Sastiapthapoorthi");
     await expect(page.locator('main a[href="/hall-booking"]')).toHaveCount(1);
     await expect(page.locator('main a[href="/vedic-functions"]')).toHaveCount(1);
+  });
+
+  test("the old events address redirects to temple programs", async ({ page, request }) => {
+    const response = await request.get("/events", { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers()["location"]).toBe("/temple#programs");
+
+    await page.goto("/events");
+    await expect(page).toHaveURL(/\/temple#programs$/);
+    await expect(page.locator("#programs")).toBeInViewport();
   });
 
   test("gallery asks not to be indexed", async ({ page }) => {

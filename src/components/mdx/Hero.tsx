@@ -63,7 +63,7 @@ export default function Hero({
           </p>
         )}
 
-        <h1 className="text-3xl sm:text-5xl font-bold leading-tight mb-6 break-words">
+        <h1 className="text-[clamp(1.625rem,7.5vw,1.875rem)] sm:text-5xl font-bold leading-tight mb-6 break-words">
           {title}
         </h1>
 
