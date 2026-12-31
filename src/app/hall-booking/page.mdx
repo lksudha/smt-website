@@ -1,9 +1,11 @@
-import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
+import { openGraph } from "@/lib/share"
+import TextLink from "@/components/mdx/TextLink"
+import { MAPS_URL, PHONE_TEL } from "@/lib/contact"
 
 export const metadata = {
-  title: "Hall Booking Kodambakkam Chennai | Sai Murugan Trust Community Hall",
+  title: "Community Hall Booking in Kodambakkam | Sai Murugan Trust",
   description:
-    "Book the community hall at Sai Murugan Trust in Kodambakkam, Chennai for Vedic ceremonies such as Seemantham, Upanayanam, Sathabishegam, and spiritual gatherings.",
+    "Book the community hall of Sai Murugan Trust in Kodambakkam, Chennai for Seemantham, Upanayanam, Sathabishegam and other Vedic ceremonies.",
   keywords: [
     "hall booking Kodambakkam Chennai",
     "community hall for Vedic ceremonies Chennai",
@@ -14,19 +16,22 @@ export const metadata = {
   alternates: {
     canonical: "/hall-booking",
   },
+  openGraph: openGraph("/hall-booking"),
 }
 
 <Hero
-title="Traditional Setting for Life-Cycle Ceremonies & Spiritual Gatherings"
+title="Community Hall Booking for Vedic Ceremonies"
 description="Sai Murugan Trust provides a community hall for traditional Vedic ceremonies and spiritual gatherings. The premises support orderly conduct and adherence to established customs, offering families a disciplined and respectful environment for important milestones."
-primaryCta={{ label: CALL_LABEL, href: PHONE_TEL }}
+primaryCta={{ label: "Call about hall availability", href: PHONE_TEL }}
 />
 
 <Section title="The Community Hall">
 
-The community hall at Sai Murugan Trust supports traditional ceremonies and spiritual gatherings. The premises are maintained with cleanliness, discipline, and respect for customary observances.
+The community hall at Sai Murugan Trust in Kodambakkam, Chennai supports traditional ceremonies and spiritual gatherings. The premises are maintained with cleanliness, discipline, and respect for customary observances.
 
 Since **1997**, the trust has facilitated family ceremonies and spiritual functions. Contact the trust to understand the available facilities and booking procedures.
+
+<TextLink href={MAPS_URL}>Get Directions</TextLink>
 
 </Section>
 
@@ -36,9 +41,9 @@ Common ceremonies conducted include:
 
 - Aayushya Homam
 - Upanayanam
-- Seemantham
-- Sashtiapthapoorthi (60th year observance)
-- Sathabishegam (80th year observance)
+- [Seemantham](/vedic-functions/seemantham)
+- [Sashtiapthapoorthi (60th birthday)](/vedic-functions/sashtiapthapoorthi)
+- [Sathabishegam (80th birthday)](/vedic-functions/sathabishegam)
 - Veda Parayanam
 - Spiritual discourses
 

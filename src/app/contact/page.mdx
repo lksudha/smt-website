@@ -1,7 +1,8 @@
-import { CALL_LABEL, MAPS_URL, PHONE_TEL } from "@/lib/contact"
+import { openGraph } from "@/lib/share"
+import { CALL_LABEL, MAPS_URL, OPENING_HOURS, PHONE_TEL } from "@/lib/contact"
 
 export const metadata = {
-  title: "Contact Sai Murugan Trust Kodambakkam Chennai | Location & Enquiries",
+  title: "Contact Sai Murugan Trust | Kodambakkam, Chennai",
   description:
     "Contact Sai Murugan Trust in Kodambakkam, Chennai for information about temple visits, Vedic ceremonies, hall bookings, and spiritual activities.",
   keywords: [
@@ -14,6 +15,7 @@ export const metadata = {
   alternates: {
     canonical: "/contact",
   },
+  openGraph: openGraph("/contact"),
 }
 
 <Hero
@@ -27,8 +29,8 @@ secondaryCta={{ label: "Get Directions", href: MAPS_URL }}
 
 Sai Murugan Trust is located in Kodambakkam, Chennai and can be reached by visitors seeking information about ceremonies, temple activities, or community programs.
 
-Sai Murugan Trust 19,\
-Vathiyar Thottam, Main Rd,\
+Sai Murugan Trust\
+19, Vathiyar Thottam, Main Rd,\
 Rangarajapuram, Kodambakkam,\
 Chennai,\
 Tamil Nadu 600024
@@ -50,6 +52,8 @@ For detailed enquiries, visitors are requested to contact the office during work
 </Section>
 
 <Section title="Visiting the Trust">
+
+**Open daily:** {OPENING_HOURS}. Hours may differ on festival days, so please call to confirm.
 
 The premises are accessible by private and public transport, and can be found in map applications by searching for **“Sai Murugan Trust, Kodambakkam.”** Schedules vary with ceremonies and observances, so please confirm before visiting.
 

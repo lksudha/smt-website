@@ -1,8 +1,9 @@
+import { openGraph } from "@/lib/share"
 import ceremony from "../../../assets/sathabishegam-illustration.webp"
 import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
 
 export const metadata = {
-  title: "Sathabishegam Ceremony Chennai | Sai Murugan Trust Kodambakkam",
+  title: "Sathabishegam Ceremony in Chennai | Sai Murugan Trust",
   description:
     "Conduct Sathabishegam ceremony in Kodambakkam, Chennai at Sai Murugan Trust. Traditional Vedic setting for celebrating 80 years and Sahasra Chandra Darshanam.",
   keywords: [
@@ -15,11 +16,12 @@ export const metadata = {
   alternates: {
     canonical: "/vedic-functions/sathabishegam",
   },
+  openGraph: openGraph("/vedic-functions/sathabishegam", { url: "/share/sathabishegam.jpg", alt: "Illustration of a Sathabishegam ceremony: an elderly couple wearing garlands" }),
 }
 
 <Hero
 title="Sathabishegam: Eighty Years and 1,000 Full Moons"
-description="Sathabishegam is a traditional Vedic ceremony observed upon completing eighty years of life. Sai Murugan Trust provides a calm and disciplined setting where families may conduct this milestone through prayers and rituals performed according to established customs."
+description="Sathabishegam is a traditional Vedic ceremony observed upon completing eighty years of life, around the 80th birthday. Sai Murugan Trust provides a calm and disciplined setting where families may conduct this milestone through prayers and rituals performed according to established customs."
 primaryCta={{ label: CALL_LABEL, href: PHONE_TEL }}
 />
 

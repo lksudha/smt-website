@@ -1,8 +1,9 @@
-import { MAPS_URL } from "@/lib/contact"
+import { openGraph } from "@/lib/share"
+import { MAPS_URL, OPENING_HOURS } from "@/lib/contact"
 import hallCeremony from "../../assets/temple-hall-ceremony.webp"
 
 export const metadata = {
-  title: "Temple Worship and Programs | Sai Murugan Trust, Chennai",
+  title: "Temple Worship in Kodambakkam | Sai Murugan Trust",
   description:
     "Temple worship, daily observances, Veda Parayanam, poojas and spiritual discourses at Sai Murugan Trust in Kodambakkam, Chennai.",
   keywords: [
@@ -18,10 +19,11 @@ export const metadata = {
   alternates: {
     canonical: "/temple",
   },
+  openGraph: openGraph("/temple"),
 }
 
 <Hero
-title="A Sacred Space for Worship & Traditional Observance"
+title="Temple Worship and Darsanam in Kodambakkam"
 subtitle="Sai Murugan Trust • Kodambakkam • Chennai"
 description="The temple at Sai Murugan Trust provides a place for spiritual engagement and community participation. The premises are maintained in a clean and orderly manner following established customs, allowing devotees to worship and attend spiritual programs in a peaceful environment."
 primaryCta={{ label: "Get Directions", href: MAPS_URL }}
@@ -43,6 +45,8 @@ Visitors are welcome to come for darsanam and spend time in quiet reflection.
 <Section title="Daily Worship" light>
 
 Daily worship at Sai Murugan Trust follows customary Vedic practices and devotional traditions. Morning and evening observances form an important part of the temple’s spiritual routine.
+
+**Open daily:** {OPENING_HOURS}. Hours may differ on festival days, so please call to confirm.
 
 </Section>
 

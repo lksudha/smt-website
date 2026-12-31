@@ -1,7 +1,8 @@
+import { openGraph } from "@/lib/share"
 import newYear from "../../assets/about-new-year-2027.jpg"
 
 export const metadata = {
-  title: "About Sai Murugan Trust | Vedic Traditions in Kodambakkam Chennai",
+  title: "About Sai Murugan Trust | Vedic Trust in Kodambakkam",
   description:
     "Learn about Sai Murugan Trust in Kodambakkam, Chennai. Established in 1997, the trust supports Vedic traditions, spiritual ceremonies, and community service.",
   keywords: [
@@ -14,6 +15,7 @@ export const metadata = {
   alternates: {
     canonical: "/about",
   },
+  openGraph: openGraph("/about"),
 }
 
 <Hero

@@ -5,7 +5,7 @@ import Footer from "@/components/layout/Footer"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.saimurugantrust.org"),
-  title: "Sai Murugan Trust | Preserving Vedic Traditions in Chennai",
+  title: "Sai Murugan Trust | Temple & Community Hall, Kodambakkam",
   description:
     "Sai Murugan Trust in Kodambakkam, Chennai preserves Vedic traditions through spiritual ceremonies, cultural programs, and community engagement since 1997.",
   openGraph: {

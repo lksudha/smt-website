@@ -90,3 +90,34 @@ test("contact page lists the trust's address and phone numbers", async ({ page }
   }
   expect(await main.innerText()).not.toMatch(/\[[^\]]*(Number|Plot)[^\]]*\]/);
 });
+
+test("every listed page has a share address and a title and description that fit", async ({ page }) => {
+  for (const route of ROUTES) {
+    await page.goto(route);
+    const expected = `https://www.saimurugantrust.org${route === "/" ? "" : route}`;
+    const url = await page.locator('meta[property="og:url"]').getAttribute("content");
+    expect.soft(url?.replace(/\/$/, ""), route).toBe(expected);
+    expect.soft((await page.title()).length, `${route} title`).toBeLessThanOrEqual(60);
+    const description = await page.locator('meta[name="description"]').getAttribute("content");
+    expect.soft(description?.length, `${route} description`).toBeLessThanOrEqual(160);
+  }
+});
+
+test("ceremony pages share their picture", async ({ page, request }) => {
+  for (const name of ["sashtiapthapoorthi", "sathabishegam", "seemantham"]) {
+    await page.goto(`/vedic-functions/${name}`);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      `https://www.saimurugantrust.org/share/${name}.jpg`
+    );
+    expect((await request.get(`/share/${name}.jpg`)).status()).toBe(200);
+  }
+});
+
+test("opening hours are on the temple and contact pages", async ({ page }) => {
+  for (const route of ["/temple", "/contact"]) {
+    await page.goto(route);
+    await expect(page.locator("main")).toContainText("6:30–10:30 AM and 5:30–8:30 PM");
+  }
+});
