@@ -28,7 +28,7 @@ Run `npm run check` before saying a change is done, and report the result. GitHu
 
 ## Rules
 
-- **Never invent facts about the trust**: address, phone numbers, timings, bank or donation details, history, events or prices. Ask the owner. Bracketed text such as `[Primary Phone Number]` in `/contact` stays until real details are supplied.
+- **Never invent facts about the trust**: address, phone numbers, timings, bank or donation details, history, events or prices. Ask the owner. The address and phone numbers in `/contact` were supplied by the owner.
 - **Do not change a URL slug** without adding a permanent redirect in `next.config.ts`.
 - The canonical host is `https://www.saimurugantrust.org` (the non-www host redirects to it).
 - Page titles already include "Sai Murugan Trust". Do not add `title.template`.
@@ -52,7 +52,7 @@ Update all of these:
 
 ## Known open items
 
-- `/contact` needs the real address, phone numbers and map link.
+- The map links on `/contact` search by address; a Google Maps place link would be more exact.
 - `/gallery` has no photos; `public/images/temple.jpg` is unused.
 
 `docs/` holds history and is not a task list.

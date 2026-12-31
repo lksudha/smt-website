@@ -58,3 +58,14 @@ test.describe("phone layout", () => {
     }
   });
 });
+
+test("contact page lists the trust's address and phone numbers", async ({ page }) => {
+  await page.goto("/contact");
+  const main = page.locator("main");
+
+  await expect(main).toContainText("19, Vathiyar Thottam, Main Road");
+  for (const number of ["+914424840773", "+919962456725", "+919841164222"]) {
+    await expect(main.locator(`a[href="tel:${number}"]`).first()).toBeVisible();
+  }
+  expect(await main.innerText()).not.toMatch(/\[[^\]]*(Number|Plot)[^\]]*\]/);
+});
