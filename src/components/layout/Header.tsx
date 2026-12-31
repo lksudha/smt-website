@@ -10,13 +10,11 @@ export default function Header() {
         </Link>
 
         <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium [&>a]:py-1">
-          <Link href="/">Home</Link>
           <Link href="/about">About</Link>
           <Link href="/temple">Temple</Link>
           <Link href="/vedic-functions">Vedic Functions</Link>
           <Link href="/hall-booking">Hall Booking</Link>
           <Link href="/events">Events</Link>
-          <Link href="/gallery">Gallery</Link>
           <Link href="/donations">Donations</Link>
           <Link href="/contact">Contact</Link>
         </nav>

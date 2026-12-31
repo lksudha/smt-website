@@ -1,3 +1,6 @@
+import TextLink from "@/components/mdx/TextLink"
+import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
+
 export default function Footer() {
   return (
     <footer className="border-t mt-16 bg-gray-50">
@@ -6,8 +9,15 @@ export default function Footer() {
         <p className="font-medium">Sai Murugan Trust</p>
 
         <p className="mt-2">
-          Temple • Trust • Service
+          19, Vathiyar Thottam, Main Rd, Rangarajapuram, Kodambakkam, Chennai,
+          Tamil Nadu 600024
         </p>
+
+        <ul className="mt-2 flex flex-wrap gap-x-5 [&_a]:inline-block [&_a]:py-2">
+          <li><TextLink href={PHONE_TEL}>{CALL_LABEL}</TextLink></li>
+          <li><TextLink href="/contact">Contact</TextLink></li>
+          <li><TextLink href="/hall-booking">Hall Booking</TextLink></li>
+        </ul>
 
         <p className="mt-4 text-xs">
           © {new Date().getFullYear()} Sai Murugan Trust

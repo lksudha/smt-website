@@ -52,7 +52,7 @@ test.describe("phone layout", () => {
     await page.goto("/");
 
     const links = page.locator("header nav a");
-    await expect(links).toHaveCount(9);
+    await expect(links).toHaveCount(7);
     for (const link of await links.all()) {
       await expect(link).toBeInViewport({ ratio: 1 });
     }

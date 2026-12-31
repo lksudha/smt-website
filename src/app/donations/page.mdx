@@ -1,3 +1,5 @@
+import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
+
 export const metadata = {
   title: "Donate to Sai Murugan Trust Chennai | Support Vedic Traditions",
   description:
@@ -17,16 +19,7 @@ export const metadata = {
 <Hero
 title="Sustaining Vedic Traditions through Voluntary Contributions"
 description="Sai Murugan Trust operates as a charitable institution supporting Vedic traditions and community activities. The trust’s work is sustained in part through voluntary contributions from devotees and well-wishers who wish to support its charitable objectives."
-
-primaryCta={{
-  label: "Support the Trust",
-  href: "/contact"
-}}
-
-secondaryCta={{
-  label: "Learn About the Trust",
-  href: "/about"
-}}
+primaryCta={{ label: CALL_LABEL, href: PHONE_TEL }}
 />
 
 <Section title="Purpose of Contributions">
@@ -38,11 +31,9 @@ Donations support the preservation of traditional observances while ensuring tha
 - Maintenance of temple premises  
 - Support for spiritual and cultural activities  
 - Preservation of traditional observances  
-- Continued service to the community  
+- Continued service to the community
 
-<LinkButton href="/contact">
-Contribute to the Trust
-</LinkButton>
+[About the trust](/about)  
 
 </Section>
 
@@ -57,10 +48,6 @@ Contributions received by the trust may be utilized for various activities that 
 
 Specific details regarding the utilization of contributions may be confirmed directly with the trust.
 
-<LinkButton href="/contact">
-Learn How Contributions Are Utilized
-</LinkButton>
-
 </Section>
 
 <Section title="Key Areas Supported by Contributions">
@@ -71,9 +58,5 @@ Contributions help sustain the trust’s activities and maintain the facilities 
 - Veda Parayanam and customary rituals  
 - Spiritual discourses and community initiatives  
 - Safety and accessibility infrastructure  
-
-<LinkButton href="/contact">
-Support Sai Murugan Trust
-</LinkButton>
 
 </Section>
