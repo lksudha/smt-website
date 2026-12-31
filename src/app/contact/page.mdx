@@ -1,3 +1,5 @@
+import JsonLd from "@/components/seo/JsonLd"
+import { contactSchema } from "@/lib/schema"
 import { openGraph } from "@/lib/share"
 import { CALL_LABEL, MAPS_URL, OPENING_HOURS, PHONE_TEL } from "@/lib/contact"
 
@@ -60,3 +62,5 @@ The premises are accessible by private and public transport, and can be found in
 [Temple programs](/temple#programs)
 
 </Section>
+
+<JsonLd data={contactSchema} />

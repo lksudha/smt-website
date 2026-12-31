@@ -121,3 +121,36 @@ test("opening hours are on the temple and contact pages", async ({ page }) => {
     await expect(page.locator("main")).toContainText("6:30–10:30 AM and 5:30–8:30 PM");
   }
 });
+
+test("structured data names the trust, the temple and the ceremony trail", async ({ page }) => {
+  const read = async (route: string) => {
+    await page.goto(route);
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
+    return blocks.map((block) => JSON.parse(block));
+  };
+  const find = (blocks: { "@type": string }[], type: string) => blocks.filter((b) => b["@type"] === type);
+
+  for (const route of ROUTES) {
+    expect(find(await read(route), "Organization").length, route).toBeGreaterThan(0);
+  }
+
+  const [temple] = find(await read("/temple"), "HinduTemple") as unknown as {
+    openingHoursSpecification: { opens: string; closes: string }[];
+  }[];
+  expect(temple.openingHoursSpecification.map((h) => `${h.opens}-${h.closes}`)).toEqual([
+    "06:30-10:30",
+    "17:30-20:30",
+  ]);
+
+  const contact = JSON.stringify(await read("/contact"));
+  for (const number of ["+914424840773", "+919962456725", "+919841164222"]) {
+    expect(contact).toContain(number);
+  }
+
+  for (const name of ["sashtiapthapoorthi", "sathabishegam", "seemantham"]) {
+    const [trail] = find(await read(`/vedic-functions/${name}`), "BreadcrumbList") as unknown as {
+      itemListElement: { item: string }[];
+    }[];
+    expect(trail.itemListElement.at(-1)?.item).toBe(`https://www.saimurugantrust.org/vedic-functions/${name}`);
+  }
+});

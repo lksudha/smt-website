@@ -1,3 +1,5 @@
+import JsonLd from "@/components/seo/JsonLd"
+import { ceremonyBreadcrumbs } from "@/lib/schema"
 import { openGraph } from "@/lib/share"
 import ceremony from "../../../assets/seemantham-illustration.webp"
 import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
@@ -54,3 +56,5 @@ Sai Murugan Trust provides a community hall suitable for family gatherings and t
 [Community hall booking](/hall-booking) · [All Vedic ceremonies](/vedic-functions)
 
 </Section>
+
+<JsonLd data={ceremonyBreadcrumbs("Seemantham", "seemantham")} />

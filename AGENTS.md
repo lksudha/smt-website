@@ -35,7 +35,7 @@ Run `npm run check` before saying a change is done, and report the result. GitHu
 - Spellings: Sashtiapthapoorthi, Sathabishegam, Seemantham, Upanyasams. `Sastiapthapoorthi` appears once in SEO keywords on purpose.
 - Keep every page statically generated.
 
-- **Buttons** appear only in a page's `Hero`, for an action (call, directions, hall booking), never twice to the same place. Everywhere else use a text link. Phone, map and opening-hours values are in `src/lib/contact.ts`.
+- **Buttons** appear only in a page's `Hero`, for an action (call, directions, hall booking), never twice to the same place. Everywhere else use a text link. Phone, map and opening-hours values are in `src/lib/contact.ts`. Structured data is in `src/lib/schema.ts`, which repeats the address, hours and mobile numbers: change both together.
 
 ## Adding a route
 

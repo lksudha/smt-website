@@ -1,3 +1,5 @@
+import JsonLd from "@/components/seo/JsonLd"
+import { ceremonyBreadcrumbs } from "@/lib/schema"
 import { openGraph } from "@/lib/share"
 import ceremony from "../../../assets/sashtiapthapoorthi-illustration.webp"
 import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
@@ -54,3 +56,5 @@ Sai Murugan Trust offers premises for conducting Sashtiapthapoorthi in a traditi
 [Community hall booking](/hall-booking) · [All Vedic ceremonies](/vedic-functions)
 
 </Section>
+
+<JsonLd data={ceremonyBreadcrumbs("Sashtiapthapoorthi", "sashtiapthapoorthi")} />
