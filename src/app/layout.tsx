@@ -13,6 +13,10 @@ export const metadata: Metadata = {
     locale: "en_IN",
     type: "website",
   },
+  // Proves ownership to Google Search Console. Keep it, or verification lapses.
+  verification: {
+    google: "gMomtxJjERLc61JOQOXKk97w3SLCgnsW7gzJKy8p44E",
+  },
 }
 
 export default function RootLayout({
