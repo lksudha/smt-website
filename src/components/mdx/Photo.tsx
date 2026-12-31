@@ -3,13 +3,15 @@ import Image, { type StaticImageData } from "next/image"
 type PhotoProps = {
   src: StaticImageData
   alt: string
+  /** Shown under the picture, for example "Illustration". */
+  caption?: string
   /** Widest the photo is shown, in pixels. */
   maxWidth?: number
 }
 
-export default function Photo({ src, alt, maxWidth = 672 }: PhotoProps) {
+export default function Photo({ src, alt, caption, maxWidth = 672 }: PhotoProps) {
   return (
-    <div className="px-6 pb-10 sm:pb-14">
+    <figure className="px-6 pb-10 sm:pb-14">
       <Image
         src={src}
         alt={alt}
@@ -19,6 +21,11 @@ export default function Photo({ src, alt, maxWidth = 672 }: PhotoProps) {
         className="mx-auto h-auto w-full rounded-lg"
         style={{ maxWidth }}
       />
-    </div>
+      {caption && (
+        <figcaption className="mt-2 text-center text-sm text-gray-600">
+          {caption}
+        </figcaption>
+      )}
+    </figure>
   )
 }
