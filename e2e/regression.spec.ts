@@ -127,6 +127,16 @@ test.describe("Batch 3 Specific Change Verification", () => {
     await expect(page.locator("#programs")).toBeInViewport();
   });
 
+  test("ceremony pages label their pictures as illustrations", async ({ page }) => {
+    for (const name of ["sashtiapthapoorthi", "sathabishegam", "seemantham"]) {
+      await page.goto(`/vedic-functions/${name}`);
+      const figure = page.locator("main figure");
+      await expect(figure.locator("figcaption")).toHaveText("Illustration");
+      await expect(figure.locator("img")).toHaveAttribute("alt", /^Illustration of/);
+      await expect(figure.locator("img")).toHaveAttribute("src", new RegExp(`${name}-illustration`));
+    }
+  });
+
   test("gallery asks not to be indexed", async ({ page }) => {
     await page.goto("/gallery");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
