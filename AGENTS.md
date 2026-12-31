@@ -8,6 +8,7 @@ Website of Sai Murugan Trust, Kodambakkam, Chennai. Static Next.js (App Router) 
 npm install
 npm run dev        # http://localhost:3000
 npm run check      # lint, typecheck, build, e2e
+npm run test:live  # e2e against the live site; set BASE_URL for a preview
 ```
 
 Run `npm run check` before saying a change is done, and report the result.
@@ -23,7 +24,7 @@ Run `npm run check` before saying a change is done, and report the result.
 - `src/app/sitemap.ts`, `src/app/robots.ts`: static SEO endpoints.
 - `src/components/mdx/`: `Hero`, `Section`, `LinkButton`. Registered in `src/mdx-components.tsx`, so MDX pages use them without importing.
 - `src/components/layout/`: `Header`, `Footer`.
-- `e2e/regression.spec.ts`: Playwright tests.
+- `e2e/`: Playwright tests. `regression.spec.ts` covers routes, links and SEO; `site.spec.ts` covers metadata, the 404 page and phone layout.
 
 ## Rules
 
@@ -52,7 +53,6 @@ Update all of these:
 ## Known open items
 
 - `/contact` needs the real address, phone numbers and map link.
-- The header navigation overflows on phone screens.
 - `/gallery` has no photos; `public/images/temple.jpg` is unused.
 
 `docs/` holds history and is not a task list.

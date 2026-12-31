@@ -63,7 +63,7 @@ export default function Hero({
           </p>
         )}
 
-        <h1 className="text-5xl font-bold leading-tight mb-6">
+        <h1 className="text-3xl sm:text-5xl font-bold leading-tight mb-6">
           {title}
         </h1>
 
@@ -71,7 +71,7 @@ export default function Hero({
           {description}
         </p>
 
-        <div className="flex justify-center gap-4">
+        <div className="flex flex-wrap justify-center gap-4">
           {primaryCta && (
             <HeroCtaLink
               cta={primaryCta}
