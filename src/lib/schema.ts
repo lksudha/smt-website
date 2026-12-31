@@ -6,6 +6,7 @@ const TRUST_ID = `${BASE}/#trust`
 const TEMPLE_ID = `${BASE}/temple#temple`
 const NAME = "Sai Murugan Trust"
 const PHONE = PHONE_TEL.replace("tel:", "")
+const IMAGE = `${BASE}/share/temple.jpg`
 
 const ADDRESS = {
   "@type": "PostalAddress",
@@ -22,6 +23,7 @@ const organisation = {
   "@id": TRUST_ID,
   name: NAME,
   url: BASE,
+  image: IMAGE,
   telephone: PHONE,
   address: ADDRESS,
 }
@@ -45,6 +47,7 @@ export const templeSchema = {
   "@id": TEMPLE_ID,
   name: NAME,
   url: `${BASE}/temple`,
+  image: IMAGE,
   telephone: PHONE,
   address: ADDRESS,
   geo: { "@type": "GeoCoordinates", latitude: 13.0474062, longitude: 80.2213724 },
