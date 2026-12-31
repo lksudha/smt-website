@@ -63,7 +63,7 @@ export default function Hero({
           </p>
         )}
 
-        <h1 className="text-3xl sm:text-5xl font-bold leading-tight mb-6">
+        <h1 className="text-2xl sm:text-5xl font-bold leading-tight mb-6 break-words">
           {title}
         </h1>
 

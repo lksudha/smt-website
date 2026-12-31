@@ -10,7 +10,7 @@ export default function Section({ id, title, children, light }: SectionProps) {
     <section id={id} className={`${light ? "bg-gray-50" : ""} py-16`}>
       <div className="max-w-5xl mx-auto px-6">
 
-        <h2 className="text-3xl font-semibold mb-6">
+        <h2 className="text-2xl sm:text-3xl font-semibold mb-6 break-words">
           {title}
         </h2>
 
