@@ -54,16 +54,16 @@ export default function Hero({
   secondaryCta,
 }: HeroProps) {
   return (
-    <section className="py-24 text-center">
+    <section className="py-12 text-center sm:py-20">
       <div className="max-w-3xl mx-auto px-6">
 
         {subtitle && (
-          <p className="text-sm text-orange-600 mb-3 font-medium">
+          <p className="text-sm text-orange-700 mb-3 font-medium">
             {subtitle}
           </p>
         )}
 
-        <h1 className="text-2xl sm:text-5xl font-bold leading-tight mb-6 break-words">
+        <h1 className="text-3xl sm:text-5xl font-bold leading-tight mb-6 break-words">
           {title}
         </h1>
 
@@ -76,7 +76,7 @@ export default function Hero({
           {primaryCta && (
             <HeroCtaLink
               cta={primaryCta}
-              className="bg-orange-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-orange-700 transition"
+              className="bg-orange-700 text-white px-6 py-3 rounded-lg font-medium hover:bg-orange-800 transition"
             />
           )}
 
