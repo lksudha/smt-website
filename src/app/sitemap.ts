@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next"
 
 export const dynamic = "force-static"
 
-const BASE_URL = "https://saimurugantrust.org"
+const BASE_URL = "https://www.saimurugantrust.org"
 
 const ROUTES = [
   "/",

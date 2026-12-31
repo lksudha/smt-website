@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://saimurugantrust.org/sitemap.xml",
+    sitemap: "https://www.saimurugantrust.org/sitemap.xml",
   }
 }

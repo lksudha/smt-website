@@ -35,7 +35,7 @@ test.describe("Site-Wide Route, SEO & Link Regression", () => {
       // 2. Canonical URL check (Batch 2)
       const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
       const expectedCanonical =
-        route === "/" ? "https://saimurugantrust.org" : `https://saimurugantrust.org${route}`;
+        route === "/" ? "https://www.saimurugantrust.org" : `https://www.saimurugantrust.org${route}`;
       expect([expectedCanonical, `${expectedCanonical}/`]).toContain(canonical);
 
       // 3. Internal route and hash-anchor integrity (Batches 2 & 3)
@@ -75,14 +75,14 @@ test.describe("Site-Wide Route, SEO & Link Regression", () => {
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);
     const robotsText = await robotsRes.text();
-    expect(robotsText).toContain("Sitemap: https://saimurugantrust.org/sitemap.xml");
+    expect(robotsText).toContain("Sitemap: https://www.saimurugantrust.org/sitemap.xml");
 
     const sitemapRes = await request.get("/sitemap.xml");
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
     for (const route of ROUTES) {
       const expectedUrl =
-        route === "/" ? "https://saimurugantrust.org" : `https://saimurugantrust.org${route}`;
+        route === "/" ? "https://www.saimurugantrust.org" : `https://www.saimurugantrust.org${route}`;
       expect(sitemapXml).toMatch(new RegExp(`<loc>${expectedUrl}/?</loc>`));
     }
   });

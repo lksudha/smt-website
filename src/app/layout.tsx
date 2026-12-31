@@ -4,7 +4,7 @@ import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saimurugantrust.org"),
+  metadataBase: new URL("https://www.saimurugantrust.org"),
   title: "Sai Murugan Trust | Preserving Vedic Traditions in Chennai",
   description:
     "Sai Murugan Trust in Kodambakkam, Chennai preserves Vedic traditions through spiritual ceremonies, cultural programs, and community engagement since 1997.",
