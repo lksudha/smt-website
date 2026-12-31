@@ -1,3 +1,5 @@
+import JsonLd from "@/components/seo/JsonLd"
+import { templeSchema } from "@/lib/schema"
 import { openGraph } from "@/lib/share"
 import { MAPS_URL, OPENING_HOURS } from "@/lib/contact"
 import hallCeremony from "../../assets/temple-hall-ceremony.webp"
@@ -61,3 +63,5 @@ Dates and timings may vary according to traditional calendars and administrative
 [Contact the trust](/contact)
 
 </Section>
+
+<JsonLd data={templeSchema} />

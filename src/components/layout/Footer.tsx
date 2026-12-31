@@ -1,5 +1,5 @@
 import TextLink from "@/components/mdx/TextLink"
-import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
+import { CALL_LABEL, MOBILES, PHONE_TEL } from "@/lib/contact"
 
 export default function Footer() {
   return (
@@ -15,6 +15,9 @@ export default function Footer() {
 
         <ul className="mt-2 flex flex-wrap gap-x-5 [&_a]:inline-block [&_a]:py-2">
           <li><TextLink href={PHONE_TEL}>{CALL_LABEL}</TextLink></li>
+          {MOBILES.map(({ label, href }) => (
+            <li key={href}><TextLink href={href}>{label}</TextLink></li>
+          ))}
           <li><TextLink href="/contact">Contact</TextLink></li>
           <li><TextLink href="/hall-booking">Hall Booking</TextLink></li>
         </ul>
