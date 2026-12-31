@@ -1,9 +1,12 @@
+import { openGraph } from "@/lib/share"
+
 export const metadata = {
   title: "Gallery | Sai Murugan Trust",
   description: "Photographs of Sai Murugan Trust, Kodambakkam, Chennai have not been published yet.",
   alternates: {
     canonical: "/gallery",
   },
+  openGraph: openGraph("/gallery"),
   robots: {
     index: false,
   },
