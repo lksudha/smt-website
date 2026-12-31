@@ -1,9 +1,49 @@
+import Link from "next/link"
+
+type Cta = {
+  label: string
+  href: string
+}
+
 type HeroProps = {
   title: string
   subtitle?: string
   description: string
-  primaryCta: { label: string; href: string }
-  secondaryCta?: { label: string; href: string }
+  primaryCta: Cta
+  secondaryCta?: Cta
+}
+
+function HeroCtaLink({
+  cta,
+  className,
+}: {
+  cta: Cta
+  className: string
+}) {
+  const { href, label } = cta
+
+  if (href.startsWith("/") || href.startsWith("#")) {
+    return (
+      <Link href={href} className={className}>
+        {label}
+      </Link>
+    )
+  }
+
+  const isExternalHttp =
+    href.startsWith("http://") || href.startsWith("https://")
+
+  return (
+    <a
+      href={href}
+      className={className}
+      {...(isExternalHttp
+        ? { target: "_blank", rel: "noopener noreferrer" }
+        : {})}
+    >
+      {label}
+    </a>
+  )
 }
 
 export default function Hero({
@@ -23,7 +63,7 @@ export default function Hero({
           </p>
         )}
 
-        <h1 className="text-5xl font-bold leading-tight mb-6">
+        <h1 className="text-2xl sm:text-5xl font-bold leading-tight mb-6 break-words">
           {title}
         </h1>
 
@@ -31,23 +71,19 @@ export default function Hero({
           {description}
         </p>
 
-        <div className="flex justify-center gap-4">
+        <div className="flex flex-wrap justify-center gap-4">
           {primaryCta && (
-            <a
-              href={primaryCta.href}
-              className="bg-orange-600 text-white px-6 py-3 rounded-md font-medium hover:bg-orange-700"
-            >
-              {primaryCta.label}
-            </a>
+            <HeroCtaLink
+              cta={primaryCta}
+              className="bg-orange-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-orange-700 transition"
+            />
           )}
 
           {secondaryCta && (
-            <a
-              href={secondaryCta.href}
-              className="border border-gray-300 px-6 py-3 rounded-md font-medium hover:bg-gray-50"
-            >
-              {secondaryCta.label}
-            </a>
+            <HeroCtaLink
+              cta={secondaryCta}
+              className="border border-gray-300 px-6 py-3 rounded-lg font-medium hover:bg-gray-50 transition"
+            />
           )}
         </div>
 

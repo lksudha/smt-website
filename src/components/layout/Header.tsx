@@ -3,13 +3,13 @@ import Link from "next/link";
 export default function Header() {
   return (
     <header className="border-b bg-white">
-      <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+      <div className="max-w-6xl mx-auto flex flex-col gap-3 px-6 py-4 lg:flex-row lg:items-center lg:justify-between">
 
         <Link href="/" className="font-bold text-lg text-orange-700">
           Sai Murugan Trust
         </Link>
 
-        <nav className="flex gap-6 text-sm font-medium">
+        <nav className="flex flex-wrap gap-x-5 gap-y-1 text-sm font-medium [&>a]:py-1">
           <Link href="/">Home</Link>
           <Link href="/about">About</Link>
           <Link href="/temple">Temple</Link>
