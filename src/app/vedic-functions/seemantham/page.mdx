@@ -1,3 +1,4 @@
+import { openGraph } from "@/lib/share"
 import ceremony from "../../../assets/seemantham-illustration.webp"
 import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
 
@@ -15,6 +16,7 @@ export const metadata = {
   alternates: {
     canonical: "/vedic-functions/seemantham",
   },
+  openGraph: openGraph("/vedic-functions/seemantham", { url: "/share/seemantham.jpg", alt: "Illustration of a Seemantham ceremony: an elder places bangles on a seated expectant mother" }),
 }
 
 <Hero

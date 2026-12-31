@@ -35,13 +35,14 @@ Run `npm run check` before saying a change is done, and report the result. GitHu
 - Spellings: Sashtiapthapoorthi, Sathabishegam, Seemantham, Upanyasams. `Sastiapthapoorthi` appears once in SEO keywords on purpose.
 - Keep every page statically generated.
 
-- **Buttons** appear only in a page's `Hero`, for an action (call, directions, hall booking), never twice to the same place. Everywhere else use a text link. Phone and map values are in `src/lib/contact.ts`.
+- **Buttons** appear only in a page's `Hero`, for an action (call, directions, hall booking), never twice to the same place. Everywhere else use a text link. Phone, map and opening-hours values are in `src/lib/contact.ts`.
 
 ## Adding a route
 
 Update all of these:
 
 1. `src/app/<route>/page.mdx`, with `title`, `description` and `alternates.canonical`.
+   Add `openGraph: openGraph("/<route>")` from `src/lib/share.ts`.
 2. `ROUTES` in `src/app/sitemap.ts`.
 3. `ROUTES` in `e2e/regression.spec.ts`.
 4. `src/components/layout/Header.tsx`, if it belongs in the navigation.
@@ -54,7 +55,6 @@ Update all of these:
 
 ## Known open items
 
-- The map links on `/contact` search by address; a Google Maps place link would be more exact.
 - `/gallery` has no photos, so it is left out of the header and sitemap and marked `noindex`.
 
 If a local `PROGRESS.md` exists, read it for the current state and next tasks, and update it after the work. It is internal: never commit it. `docs/` holds history and is not a task list.

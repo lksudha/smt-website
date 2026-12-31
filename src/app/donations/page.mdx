@@ -1,9 +1,10 @@
+import { openGraph } from "@/lib/share"
 import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
 
 export const metadata = {
-  title: "Donate to Sai Murugan Trust Chennai | Support Vedic Traditions",
+  title: "Donate to Sai Murugan Trust | Kodambakkam, Chennai",
   description:
-    "Support Sai Murugan Trust in Kodambakkam, Chennai through voluntary contributions that help maintain the temple, support Vedic rituals, and sustain community activities.",
+    "Support Sai Murugan Trust in Kodambakkam, Chennai with voluntary contributions for the temple, Vedic rituals and community activities.",
   keywords: [
     "Sai Murugan Trust donations",
     "temple donations Chennai",
@@ -14,6 +15,7 @@ export const metadata = {
   alternates: {
     canonical: "/donations",
   },
+  openGraph: openGraph("/donations"),
 }
 
 <Hero
