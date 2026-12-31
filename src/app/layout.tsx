@@ -2,8 +2,6 @@ import type { Metadata } from "next"
 import "./globals.css"
 import Header from "@/components/layout/Header"
 import Footer from "@/components/layout/Footer"
-import JsonLd from "@/components/seo/JsonLd"
-import { trustSchema } from "@/lib/schema"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.saimurugantrust.org"),
@@ -31,8 +29,6 @@ export default function RootLayout({
         <main>{children}</main>
 
         <Footer />
-
-        <JsonLd data={trustSchema} />
 
       </body>
     </html>

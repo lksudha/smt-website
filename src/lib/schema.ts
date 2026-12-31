@@ -16,23 +16,22 @@ const ADDRESS = {
   addressCountry: "IN",
 }
 
-export const trustSchema = {
+const organisation = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "@id": TRUST_ID,
   name: NAME,
   url: BASE,
-  foundingDate: "1997",
   telephone: PHONE,
   address: ADDRESS,
-  location: { "@id": TEMPLE_ID },
 }
 
-// Adds the numbers listed only on /contact to the same organisation.
+// For the home page, which shows the founding year.
+export const trustSchema = { ...organisation, foundingDate: "1997" }
+
+// For /contact, which also lists the two mobile numbers.
 export const contactSchema = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": TRUST_ID,
+  ...organisation,
   contactPoint: [PHONE, "+919962456725", "+919841164222"].map((telephone) => ({
     "@type": "ContactPoint",
     contactType: "enquiries",

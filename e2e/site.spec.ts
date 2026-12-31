@@ -130,27 +130,35 @@ test("structured data names the trust, the temple and the ceremony trail", async
   };
   const find = (blocks: { "@type": string }[], type: string) => blocks.filter((b) => b["@type"] === type);
 
-  for (const route of ROUTES) {
-    expect(find(await read(route), "Organization").length, route).toBeGreaterThan(0);
-  }
+  type Org = { "@id": string; foundingDate?: string; contactPoint?: { telephone: string }[] };
+  const [home] = find(await read("/"), "Organization") as unknown as Org[];
+  expect(home.foundingDate).toBe("1997");
 
-  const [temple] = find(await read("/temple"), "HinduTemple") as unknown as {
-    openingHoursSpecification: { opens: string; closes: string }[];
-  }[];
-  expect(temple.openingHoursSpecification.map((h) => `${h.opens}-${h.closes}`)).toEqual([
-    "06:30-10:30",
-    "17:30-20:30",
+  const [contact, ...others] = find(await read("/contact"), "Organization") as unknown as Org[];
+  expect(others).toHaveLength(0);
+  expect(contact["@id"]).toBe(home["@id"]);
+  expect(contact.contactPoint?.map((c) => c.telephone)).toEqual([
+    "+914424840773",
+    "+919962456725",
+    "+919841164222",
   ]);
 
-  const contact = JSON.stringify(await read("/contact"));
-  for (const number of ["+914424840773", "+919962456725", "+919841164222"]) {
-    expect(contact).toContain(number);
-  }
+  const [temple] = find(await read("/temple"), "HinduTemple") as unknown as {
+    openingHoursSpecification: { dayOfWeek: string[]; opens: string; closes: string }[];
+  }[];
+  expect(temple.openingHoursSpecification.map((h) => `${h.dayOfWeek.length} ${h.opens}-${h.closes}`)).toEqual([
+    "7 06:30-10:30",
+    "7 17:30-20:30",
+  ]);
 
   for (const name of ["sashtiapthapoorthi", "sathabishegam", "seemantham"]) {
     const [trail] = find(await read(`/vedic-functions/${name}`), "BreadcrumbList") as unknown as {
       itemListElement: { item: string }[];
     }[];
-    expect(trail.itemListElement.at(-1)?.item).toBe(`https://www.saimurugantrust.org/vedic-functions/${name}`);
+    expect(trail.itemListElement.map((entry) => entry.item)).toEqual([
+      "https://www.saimurugantrust.org",
+      "https://www.saimurugantrust.org/vedic-functions",
+      `https://www.saimurugantrust.org/vedic-functions/${name}`,
+    ]);
   }
 });
