@@ -1,3 +1,5 @@
+import { CALL_LABEL, MAPS_URL, PHONE_TEL } from "@/lib/contact"
+
 export const metadata = {
   title: "Contact Sai Murugan Trust Kodambakkam Chennai | Location & Enquiries",
   description:
@@ -17,16 +19,8 @@ export const metadata = {
 <Hero
 title="Get in Touch for Enquiries & Visits"
 description="Sai Murugan Trust in Kodambakkam, Chennai welcomes enquiries from families and community members regarding ceremonies, spiritual activities, and general information. Visitors are encouraged to contact the trust directly for accurate and updated details before planning a visit."
-
-primaryCta={{
-  label: "Call the Trust",
-  href: "tel:+914424840773"
-}}
-
-secondaryCta={{
-  label: "Get Directions",
-  href: "https://www.google.com/maps/search/?api=1&query=Sai%20Murugan%20Trust%2C%2019%20Vathiyar%20Thottam%20Main%20Road%2C%20Rangarajapuram%2C%20Kodambakkam%2C%20Chennai%20600024"
-}}
+primaryCta={{ label: CALL_LABEL, href: PHONE_TEL }}
+secondaryCta={{ label: "Get Directions", href: MAPS_URL }}
 />
 
 <Section title="Address">
@@ -41,10 +35,6 @@ Tamil Nadu 600024
 
 Landmark details may be confirmed directly with the trust if required.
 
-<LinkButton href="https://www.google.com/maps/search/?api=1&query=Sai%20Murugan%20Trust%2C%2019%20Vathiyar%20Thottam%20Main%20Road%2C%20Rangarajapuram%2C%20Kodambakkam%2C%20Chennai%20600024">
-Find Us on Maps
-</LinkButton>
-
 </Section>
 
 <Section title="Contact Details" id="contact-details">
@@ -57,10 +47,6 @@ Mobile: [98411 64222](tel:+919841164222)
 
 For detailed enquiries, visitors are requested to contact the office during working hours.
 
-<LinkButton href="tel:+914424840773">
-Call for Enquiries
-</LinkButton>
-
 </Section>
 
 <Section title="Visiting the Trust">
@@ -72,11 +58,9 @@ Visitors may locate the premises using map applications by searching for **“Sa
 - Accessible via private transport  
 - Reachable by public transport  
 - Searchable on map applications  
-- Advance confirmation recommended before visiting  
+- Advance confirmation recommended before visiting
 
-<LinkButton href="/events">
-Plan Your Visit
-</LinkButton>
+[Temple programs](/events)  
 
 </Section>
 
@@ -88,9 +72,5 @@ To ensure a smooth visit and accurate information, visitors are encouraged to fo
 - Office enquiries during working hours  
 - Confirm schedules before visiting  
 - Coordinate visits in advance where possible  
-
-<LinkButton href="#contact-details">
-Contact Sai Murugan Trust
-</LinkButton>
 
 </Section>

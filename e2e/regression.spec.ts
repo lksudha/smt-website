@@ -71,7 +71,7 @@ test.describe("Site-Wide Route, SEO & Link Regression", () => {
     });
   }
 
-  test("serves valid robots.txt and sitemap.xml covering all 12 routes", async ({ request }) => {
+  test("serves valid robots.txt and sitemap.xml covering every listed route", async ({ request }) => {
     const robotsRes = await request.get("/robots.txt");
     expect(robotsRes.status()).toBe(200);
     const robotsText = await robotsRes.text();
@@ -80,7 +80,9 @@ test.describe("Site-Wide Route, SEO & Link Regression", () => {
     const sitemapRes = await request.get("/sitemap.xml");
     expect(sitemapRes.status()).toBe(200);
     const sitemapXml = await sitemapRes.text();
-    for (const route of ROUTES) {
+    // /gallery stays reachable but is unlisted until it has photographs.
+    expect(sitemapXml).not.toContain("/gallery");
+    for (const route of ROUTES.filter((r) => r !== "/gallery")) {
       const expectedUrl =
         route === "/" ? "https://www.saimurugantrust.org" : `https://www.saimurugantrust.org${route}`;
       expect(sitemapXml).toMatch(new RegExp(`<loc>${expectedUrl}/?</loc>`));
@@ -107,12 +109,29 @@ test.describe("Batch 3 Specific Change Verification", () => {
     expect(new Set(heroLinks).size).toBe(heroLinks.length);
   });
 
-  test("sashtiapthapoorthi page includes section CTAs and normalized spelling", async ({ page }) => {
+  test("sashtiapthapoorthi page links onward and normalizes spelling", async ({ page }) => {
     await page.goto("/vedic-functions/sashtiapthapoorthi");
     const mainText = await page.locator("main").innerText();
     expect(mainText).toContain("Sashtiapthapoorthi");
     expect(mainText).not.toContain("Sastiapthapoorthi");
     await expect(page.locator('main a[href="/hall-booking"]')).toHaveCount(1);
-    await expect(page.locator('main a[href="/contact"]')).toHaveCount(2); // Hero + section CTA
+    await expect(page.locator('main a[href="/vedic-functions"]')).toHaveCount(1);
+  });
+
+  test("gallery asks not to be indexed", async ({ page }) => {
+    await page.goto("/gallery");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+  });
+
+  test("only the top block of each page has buttons, 11 in all", async ({ page }) => {
+    let total = 0;
+    for (const route of ROUTES) {
+      await page.goto(route);
+      const all = await page.locator("main a.rounded-lg").count();
+      const top = await page.locator("main section").first().locator("a.rounded-lg").count();
+      expect(all, `Buttons below the top block on ${route}`).toBe(top);
+      total += all;
+    }
+    expect(total).toBe(11);
   });
 });

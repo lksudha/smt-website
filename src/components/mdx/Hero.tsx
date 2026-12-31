@@ -9,7 +9,7 @@ type HeroProps = {
   title: string
   subtitle?: string
   description: string
-  primaryCta: Cta
+  primaryCta?: Cta
   secondaryCta?: Cta
 }
 
@@ -71,6 +71,7 @@ export default function Hero({
           {description}
         </p>
 
+        {(primaryCta || secondaryCta) && (
         <div className="flex flex-wrap justify-center gap-4">
           {primaryCta && (
             <HeroCtaLink
@@ -86,6 +87,7 @@ export default function Hero({
             />
           )}
         </div>
+        )}
 
       </div>
     </section>

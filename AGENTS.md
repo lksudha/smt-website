@@ -22,7 +22,7 @@ Run `npm run check` before saying a change is done, and report the result. GitHu
 - `src/app/<route>/page.mdx`: one file per page, holding its `metadata` and content.
 - `src/app/layout.tsx`: root metadata, header and footer.
 - `src/app/sitemap.ts`, `src/app/robots.ts`: static SEO endpoints.
-- `src/components/mdx/`: `Hero`, `Section`, `LinkButton`, `Photo`. Registered in `src/mdx-components.tsx`, so MDX pages use them without importing.
+- `src/components/mdx/`: `Hero`, `Section`, `Photo`, `TextLink`. Registered in `src/mdx-components.tsx`, so MDX pages use the first three without importing; `TextLink` renders every Markdown link.
 - `src/components/layout/`: `Header`, `Footer`.
 - `e2e/`: Playwright tests. `regression.spec.ts` covers routes, links and SEO; `site.spec.ts` covers metadata, the 404 page and phone layout.
 
@@ -34,6 +34,8 @@ Run `npm run check` before saying a change is done, and report the result. GitHu
 - Page titles already include "Sai Murugan Trust". Do not add `title.template`.
 - Spellings: Sashtiapthapoorthi, Sathabishegam, Seemantham, Upanyasams. `Sastiapthapoorthi` appears once in SEO keywords on purpose.
 - Keep every page statically generated.
+
+- **Buttons** appear only in a page's `Hero`, for an action (call, directions, hall booking), never twice to the same place. Everywhere else use a text link. Phone and map values are in `src/lib/contact.ts`.
 
 ## Adding a route
 
@@ -53,6 +55,6 @@ Update all of these:
 ## Known open items
 
 - The map links on `/contact` search by address; a Google Maps place link would be more exact.
-- `/gallery` has no photos; `public/images/temple.jpg` is unused.
+- `/gallery` has no photos, so it is left out of the header and sitemap and marked `noindex`.
 
 If a local `PROGRESS.md` exists, read it for the current state and next tasks, and update it after the work. It is internal: never commit it. `docs/` holds history and is not a task list.
