@@ -55,4 +55,4 @@ Update all of these:
 - The map links on `/contact` search by address; a Google Maps place link would be more exact.
 - `/gallery` has no photos; `public/images/temple.jpg` is unused.
 
-`docs/` holds history and is not a task list.
+If a local `PROGRESS.md` exists, read it for the current state and next tasks, and update it after the work. It is internal: never commit it. `docs/` holds history and is not a task list.
