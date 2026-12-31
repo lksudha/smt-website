@@ -3,7 +3,7 @@ import { CALL_LABEL, PHONE_TEL } from "@/lib/contact"
 
 export default function Footer() {
   return (
-    <footer className="border-t mt-16 bg-gray-50">
+    <footer className="border-t border-gray-200 bg-gray-50">
       <div className="max-w-6xl mx-auto px-6 py-8 text-sm text-gray-600">
 
         <p className="font-medium">Sai Murugan Trust</p>

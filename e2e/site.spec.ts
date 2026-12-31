@@ -47,6 +47,26 @@ test.describe("phone layout", () => {
     });
   }
 
+  test("page heading is larger than section headings", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.goto("/about");
+    const size = (selector: string) =>
+      page.locator(selector).first().evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(await size("main h1")).toBeGreaterThan(await size("main h2"));
+  });
+
+  test("header marks the current page", async ({ page }) => {
+    for (const [route, label, value] of [
+      ["/temple", "Temple", "page"],
+      ["/vedic-functions/seemantham", "Vedic Functions", "true"],
+    ]) {
+      await page.goto(route);
+      const current = page.locator("header nav a[aria-current]");
+      await expect(current).toHaveText(label);
+      await expect(current).toHaveAttribute("aria-current", value);
+    }
+  });
+
   test("all header links are on screen", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto("/");

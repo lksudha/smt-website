@@ -7,8 +7,8 @@ type SectionProps = {
 
 export default function Section({ id, title, children, light }: SectionProps) {
   return (
-    <section id={id} className={`${light ? "bg-gray-50" : ""} py-16`}>
-      <div className="max-w-5xl mx-auto px-6">
+    <section id={id} className={`${light ? "bg-gray-50" : ""} py-10 sm:py-14`}>
+      <div className="max-w-3xl mx-auto px-6">
 
         <h2 className="text-2xl sm:text-3xl font-semibold mb-6 break-words">
           {title}

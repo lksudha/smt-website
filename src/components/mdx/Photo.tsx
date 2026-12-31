@@ -9,7 +9,7 @@ type PhotoProps = {
 
 export default function Photo({ src, alt, maxWidth = 672 }: PhotoProps) {
   return (
-    <div className="px-6 pb-16">
+    <div className="px-6 pb-10 sm:pb-14">
       <Image
         src={src}
         alt={alt}

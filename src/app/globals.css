@@ -7,3 +7,9 @@ html {
 body {
   margin: 0;
 }
+/* Markdown "---" dividers; the default colour is the text colour. */
+@layer base {
+  hr {
+    border-color: var(--color-gray-200);
+  }
+}
